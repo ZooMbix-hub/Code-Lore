@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 import { ROUTES } from '@/config/routes';
 
 export const AllDocsCard = () => (
@@ -12,9 +13,7 @@ export const AllDocsCard = () => (
     </p>
     <span className="mt-auto inline-flex items-center gap-1 pt-2 text-sm font-medium text-zinc-500 transition-colors group-hover:text-zinc-800 dark:text-zinc-500 dark:group-hover:text-zinc-200">
       Смотреть все{' '}
-      <span aria-hidden className="transition-transform group-hover:translate-x-0.5">
-        →
-      </span>
+      <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
     </span>
   </Link>
 );

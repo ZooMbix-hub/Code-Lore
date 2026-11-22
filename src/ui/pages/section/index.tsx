@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 import { getSectionStyles, type Doc } from '@/features/docs';
 import { ROUTES } from '@/config/routes';
 import { Breadcrumbs } from '@/ui/components/Breadcrumbs';
@@ -43,12 +44,10 @@ export function SectionPage({ doc }: { doc: Doc }) {
                         <span className={`text-sm font-medium transition-colors ${styles.link}`}>
                           {article.title}
                         </span>
-                        <span
+                        <ArrowRight
                           aria-hidden
-                          className={`translate-x-1 text-sm opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100 ${styles.text}`}
-                        >
-                          →
-                        </span>
+                          className={`size-4 translate-x-1 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100 ${styles.text}`}
+                        />
                       </Link>
                     </li>
                   ))}

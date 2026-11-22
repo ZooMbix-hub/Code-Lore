@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 import { ROUTES } from '@/config/routes';
 import { getSectionStyles } from '@/features/docs';
 import type { Doc } from '@/features/docs';
@@ -22,10 +23,7 @@ export const DocCard = ({ doc }: { doc: Doc }) => {
       <span
         className={`mt-auto inline-flex items-center gap-1 pt-2 text-sm font-medium text-zinc-500 transition-colors dark:text-zinc-500 ${styles.link}`}
       >
-        Читать{' '}
-        <span aria-hidden className="transition-transform group-hover:translate-x-0.5">
-          →
-        </span>
+        Читать <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
       </span>
     </Link>
   );

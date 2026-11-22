@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { Route } from 'next';
 import { cn } from 'cn';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 
 interface ArticleNavButtonProps<H extends string> {
   direction: 'prev' | 'next';
@@ -30,15 +31,11 @@ export const ArticleNavButton = <H extends string>({
     >
       <span className="inline-flex items-center gap-2 font-mono text-[10px] tracking-widest text-zinc-500 uppercase">
         {!isNext && (
-          <span aria-hidden className="transition-transform group-hover:-translate-x-0.5">
-            ←
-          </span>
+          <ArrowLeft aria-hidden className="size-4 transition-transform group-hover:-translate-x-0.5" />
         )}
         {label}
         {isNext && (
-          <span aria-hidden className="transition-transform group-hover:translate-x-0.5">
-            →
-          </span>
+          <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
         )}
       </span>
       <span className="text-base font-semibold tracking-tight">{title}</span>

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Plus } from 'lucide-react';
 import { ROUTES } from '@/config/routes';
 import type { Doc } from '@/features/docs';
 import { DocCard } from '@/ui/components/DocCard';
@@ -26,8 +27,14 @@ export function DocsPage({ docs }: { docs: Doc[] }) {
               <span>
                 {docs.length} / {pluralize(docs.length, { one: 'раздел', few: 'раздела', many: 'разделов' })}
               </span>
-              <Button variant="outline" size="s" nativeButton={false} render={<Link href={ROUTES.newDoc} />}>
-                + статья
+              <Button
+                variant="outline"
+                size="s"
+                nativeButton={false}
+                render={<Link href={ROUTES.newDoc} />}
+                startIcon={<Plus className="size-4" />}
+              >
+                статья
               </Button>
             </div>
           </div>

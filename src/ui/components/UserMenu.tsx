@@ -1,6 +1,7 @@
 'use client';
 
 import { Menu } from '@base-ui/react/menu';
+import { ChevronDown, LogOut, Settings } from 'lucide-react';
 
 interface UserMenuProps {
   userName: string;
@@ -10,13 +11,21 @@ interface UserMenuProps {
 export function UserMenu({ userName, userRole }: UserMenuProps) {
   return (
     <Menu.Root>
-      <Menu.Trigger openOnHover={true}>
-        <div className="flex cursor-pointer items-center gap-2.5">
-          <span className="flex size-7 items-center justify-center rounded-full bg-zinc-900 font-mono text-xs text-zinc-50 dark:bg-zinc-100 dark:text-zinc-900">
-            {'N'}
-          </span>
-          <span className="text-sm text-zinc-600 dark:text-zinc-400">{userName}</span>
-        </div>
+      <Menu.Trigger
+        openOnHover={true}
+        render={
+          <button
+            type="button"
+            aria-label={`Меню пользователя ${userName}`}
+            className="group flex cursor-pointer items-center gap-2.5"
+          />
+        }
+      >
+        <span className="flex size-7 items-center justify-center rounded-full bg-zinc-900 font-mono text-xs text-zinc-50 dark:bg-zinc-100 dark:text-zinc-900">
+          {userName.at(0)?.toUpperCase()}
+        </span>
+        <span className="text-sm text-zinc-600 dark:text-zinc-400">{userName}</span>
+        <ChevronDown className="size-4 text-zinc-400 transition-transform duration-200 group-data-[popup-open]:rotate-180" />
       </Menu.Trigger>
       <Menu.Portal>
         <Menu.Positioner align="end" sideOffset={17} className="z-50">
@@ -26,13 +35,15 @@ export function UserMenu({ userName, userRole }: UserMenuProps) {
               <p className="font-mono text-[11px] text-zinc-500 uppercase">{userRole}</p>
             </div>
             <Menu.Separator className="my-1 border-t border-zinc-200 dark:border-zinc-800" />
-            <Menu.Item className="cursor-pointer rounded-lg px-3 py-2 text-sm hover:bg-zinc-100 dark:hover:bg-zinc-800">
+            <Menu.Item className="flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-sm hover:bg-zinc-100 dark:hover:bg-zinc-800">
+              <Settings className="size-4 text-zinc-400" />
               Настройки
             </Menu.Item>
             <Menu.Item
               onClick={() => null}
-              className="cursor-pointer rounded-lg px-3 py-2 text-sm text-red-600 hover:bg-zinc-100 dark:text-red-400 dark:hover:bg-zinc-800"
+              className="flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-sm text-red-600 hover:bg-zinc-100 dark:text-red-400 dark:hover:bg-zinc-800"
             >
+              <LogOut className="size-4" />
               Выйти
             </Menu.Item>
           </Menu.Popup>
