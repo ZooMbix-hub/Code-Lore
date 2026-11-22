@@ -2,6 +2,7 @@
 
 import type { ReactNode } from 'react';
 import { Dialog as BaseDialog, type DialogRootProps } from '@base-ui/react/dialog';
+import { X } from 'lucide-react';
 
 export interface DialogProps {
   triggerNode?: ReactNode;
@@ -29,17 +30,7 @@ export function Dialog({ triggerNode, title, children, open, onOpenChange }: Dia
                 className="flex size-7 cursor-pointer items-center justify-center rounded-md text-zinc-400 transition-colors hover:bg-zinc-100 hover:text-zinc-600 dark:hover:bg-zinc-800 dark:hover:text-zinc-300"
                 aria-label="Закрыть"
               >
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  aria-hidden
-                >
-                  <path d="M18 6 6 18M6 6l12 12" />
-                </svg>
+                <X aria-hidden className="size-4" />
               </BaseDialog.Close>
             </div>
             {children}

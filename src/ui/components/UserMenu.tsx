@@ -25,7 +25,7 @@ export function UserMenu({ userName, userRole }: UserMenuProps) {
           {userName.at(0)?.toUpperCase()}
         </span>
         <span className="text-sm text-zinc-600 dark:text-zinc-400">{userName}</span>
-        <ChevronDown className="size-4 text-zinc-400 transition-transform duration-200 group-data-[popup-open]:rotate-180" />
+        <ChevronDown className="size-4 text-zinc-400 transition-transform duration-200 group-data-popup-open:rotate-180" />
       </Menu.Trigger>
       <Menu.Portal>
         <Menu.Positioner align="end" sideOffset={17} className="z-50">

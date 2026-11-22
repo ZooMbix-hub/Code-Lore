@@ -1,6 +1,7 @@
 'use client';
 
 import { Select as BaseSelect } from '@base-ui/react/select';
+import { Check, ChevronDown } from 'lucide-react';
 
 export interface SelectOption {
   value: string;
@@ -35,17 +36,7 @@ export function Select({ name, label, value, onChange, options, placeholder }: S
           className="truncate text-zinc-900 data-placeholder:text-zinc-400 dark:text-zinc-100 dark:data-placeholder:text-zinc-500"
         />
         <BaseSelect.Icon className="shrink-0 text-zinc-400 transition-transform duration-200 group-data-popup-open:rotate-180">
-          <svg
-            width="14"
-            height="14"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            aria-hidden
-          >
-            <path d="m6 9 6 6 6-6" />
-          </svg>
+          <ChevronDown aria-hidden className="size-4" />
         </BaseSelect.Icon>
       </BaseSelect.Trigger>
 
@@ -65,7 +56,7 @@ export function Select({ name, label, value, onChange, options, placeholder }: S
               >
                 <BaseSelect.ItemText className="truncate">{option.label}</BaseSelect.ItemText>
                 <BaseSelect.ItemIndicator className="font-mono text-xs text-zinc-400 dark:text-zinc-500">
-                  <CheckIcon />
+                  <Check aria-hidden className="size-4" />
                 </BaseSelect.ItemIndicator>
               </BaseSelect.Item>
             ))}
@@ -73,21 +64,5 @@ export function Select({ name, label, value, onChange, options, placeholder }: S
         </BaseSelect.Positioner>
       </BaseSelect.Portal>
     </BaseSelect.Root>
-  );
-}
-
-function CheckIcon(props: React.ComponentProps<'svg'>) {
-  return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 16 16"
-      fill="none"
-      stroke="currentColor"
-      {...props}
-      style={{ display: 'block', ...props.style }}
-    >
-      <path d="m2.5 8.5 4 4 7-9" />
-    </svg>
   );
 }
