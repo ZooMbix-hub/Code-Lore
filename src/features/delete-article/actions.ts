@@ -4,6 +4,7 @@ import { eq } from 'drizzle-orm';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { db } from '@/db/client';
+import { requirePermission } from '@/features/permissions';
 import { articles } from '@/db/schema';
 import { ROUTES } from '@/config/routes';
 import type { DeleteArticleFormState } from './types';
@@ -14,6 +15,8 @@ export async function deleteArticleAction(
   _prev: DeleteArticleFormState,
   _formData: FormData,
 ): Promise<DeleteArticleFormState> {
+  await requirePermission('docs:write');
+
   let deleted: Array<{ id: number }>;
 
   try {

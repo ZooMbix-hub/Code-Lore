@@ -1,6 +1,7 @@
 import { createHash, randomBytes } from 'node:crypto';
 import { and, eq, isNull } from 'drizzle-orm';
 import { cookies } from 'next/headers';
+import { cache } from 'react';
 import { db } from '@/db/client';
 import { users, type userRoleEnum } from '@/db/schema';
 import { SESSION_TTL_SEC, sessionStore } from './storage';
@@ -31,7 +32,7 @@ export async function createSession(userId: string): Promise<void> {
   });
 }
 
-export async function getSession(): Promise<SessionUser | null> {
+export const getSession = cache(async (): Promise<SessionUser | null> => {
   const cookieStore = await cookies();
   const token = cookieStore.get(SESSION_COOKIE)?.value;
 
@@ -53,7 +54,7 @@ export async function getSession(): Promise<SessionUser | null> {
   }
 
   return user;
-}
+});
 
 export async function destroySession(): Promise<void> {
   const cookieStore = await cookies();

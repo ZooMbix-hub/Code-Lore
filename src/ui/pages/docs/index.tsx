@@ -6,7 +6,7 @@ import { DocCard } from '@/ui/components/DocCard';
 import { Button } from '@/ui/primitives';
 import { pluralize } from '@/lib/plural';
 
-export function DocsPage({ docs }: { docs: Doc[] }) {
+export function DocsPage({ docs, canWrite }: { docs: Doc[]; canWrite: boolean }) {
   return (
     <div className="relative flex flex-1 flex-col">
       <div aria-hidden className="absolute inset-0">
@@ -27,15 +27,17 @@ export function DocsPage({ docs }: { docs: Doc[] }) {
               <span>
                 {docs.length} / {pluralize(docs.length, { one: 'раздел', few: 'раздела', many: 'разделов' })}
               </span>
-              <Button
-                variant="outline"
-                size="s"
-                nativeButton={false}
-                render={<Link href={ROUTES.newDoc} />}
-                startIcon={<Plus className="size-4" />}
-              >
-                статья
-              </Button>
+              {canWrite && (
+                <Button
+                  variant="outline"
+                  size="s"
+                  nativeButton={false}
+                  render={<Link href={ROUTES.newDoc} />}
+                  startIcon={<Plus className="size-4" />}
+                >
+                  статья
+                </Button>
+              )}
             </div>
           </div>
         </header>

@@ -4,6 +4,7 @@ import { and, eq } from 'drizzle-orm';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { db } from '@/db/client';
+import { requirePermission } from '@/features/permissions';
 import { articles, categories, sections } from '@/db/schema';
 import { ROUTES } from '@/config/routes';
 import { slugify } from '@/lib/slugify';
@@ -23,6 +24,8 @@ export async function createArticleAction(
   _prev: CreateArticleFormState,
   formData: FormData,
 ): Promise<CreateArticleFormState> {
+  await requirePermission('docs:write');
+
   const sectionName = String(formData.get('section') ?? '');
   const categoryId = Number(formData.get('categoryId'));
   const title = String(formData.get('title') ?? '').trim();

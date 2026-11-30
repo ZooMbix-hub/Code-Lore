@@ -3,6 +3,7 @@
 import { and, eq, sql } from 'drizzle-orm';
 import { revalidatePath } from 'next/cache';
 import { db } from '@/db/client';
+import { requirePermission } from '@/features/permissions';
 import { categories } from '@/db/schema';
 import type { CreateCategoryFormState } from './types';
 
@@ -11,6 +12,8 @@ export async function createCategoryActions(
   _prev: CreateCategoryFormState,
   formData: FormData,
 ): Promise<CreateCategoryFormState> {
+  await requirePermission('docs:write');
+
   const categoryName = String(formData.get('categoryName') ?? '').trim();
 
   if (!categoryName) {

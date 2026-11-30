@@ -1,5 +1,6 @@
 import { type Metadata } from 'next';
 import { getDoc } from '@/features/docs';
+import { requirePermission } from '@/features/permissions';
 import { SectionEditPage } from '@/ui/pages/section-edit';
 
 export async function generateMetadata({ params }: PageProps<Path>): Promise<Metadata> {
@@ -9,6 +10,7 @@ export async function generateMetadata({ params }: PageProps<Path>): Promise<Met
 }
 
 export default async function Page({ params }: PageProps<Path>) {
+  await requirePermission('docs:write');
   const { section } = await params;
   const doc = await getDoc(section);
 

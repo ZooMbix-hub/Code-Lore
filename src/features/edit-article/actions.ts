@@ -5,6 +5,7 @@ import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { ROUTES } from '@/config/routes';
 import { db } from '@/db/client';
+import { requirePermission } from '@/features/permissions';
 import { articles } from '@/db/schema';
 import type { CreateArticleFormState } from './types';
 
@@ -13,6 +14,8 @@ export async function editArticleAction(
   _prev: CreateArticleFormState | undefined,
   formData: FormData,
 ): Promise<CreateArticleFormState | undefined> {
+  await requirePermission('docs:write');
+
   const categoryId = formData.get('categoryId');
   const section = formData.get('section');
   const title = formData.get('title');

@@ -3,6 +3,7 @@
 import { eq, or, sql } from 'drizzle-orm';
 import { revalidatePath } from 'next/cache';
 import { db } from '@/db/client';
+import { requirePermission } from '@/features/permissions';
 import { sections } from '@/db/schema';
 import type { CreateSectionFormState } from './types';
 
@@ -10,6 +11,8 @@ export async function createSectionActions(
   _prev: CreateSectionFormState,
   formData: FormData,
 ): Promise<CreateSectionFormState> {
+  await requirePermission('docs:write');
+
   const sectionName = String(formData.get('sectionName') ?? '').trim();
   const glyph = String(formData.get('glyph') ?? '');
   const description = String(formData.get('description') ?? '');

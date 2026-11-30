@@ -4,6 +4,7 @@ import { eq } from 'drizzle-orm';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { db } from '@/db/client';
+import { requirePermission } from '@/features/permissions';
 import { sections } from '@/db/schema';
 import { ROUTES } from '@/config/routes';
 import type { ChangeSectionFormState } from './types';
@@ -13,6 +14,8 @@ export async function changeSectionActions(
   _prev: ChangeSectionFormState,
   formData: FormData,
 ): Promise<ChangeSectionFormState> {
+  await requirePermission('docs:write');
+
   const title = String(formData.get('title') ?? '').trim();
   const glyph = String(formData.get('glyph') ?? '');
   const description = String(formData.get('description') ?? '');

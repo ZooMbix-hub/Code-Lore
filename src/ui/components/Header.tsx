@@ -25,7 +25,7 @@ export async function Header() {
           <li>Практика</li>
           <li>
             {session ? (
-              <UserMenu userName="name" userRole="reader" />
+              <UserMenu userName={session.name} userRole={session.role} />
             ) : (
               <Button variant="outline" size="s" nativeButton={false} render={<Link href={ROUTES.login} />}>
                 Войти
