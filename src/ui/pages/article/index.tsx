@@ -24,7 +24,7 @@ export function ArticlePage({ view, content }: ArticlePageProps) {
   const { html, headings } = content;
 
   return (
-    <div className="flex w-full flex-1 justify-center gap-8 px-4 sm:px-10 lg:px-20">
+    <div className="flex w-full flex-1 justify-center gap-8 px-4 sm:px-10 lg:px-15">
       <ArticleSidebar doc={doc} currentArticle={article.slug} />
 
       <main className="min-w-0 flex-1 py-6 sm:py-10">
