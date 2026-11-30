@@ -4,6 +4,7 @@ import { eq, or, sql } from 'drizzle-orm';
 import { revalidatePath } from 'next/cache';
 import { db } from '@/db/client';
 import { sections } from '@/db/schema';
+import { slugify } from '@/lib/slugify';
 import type { CreateSectionFormState } from './types';
 
 export async function createSectionActions(
@@ -14,10 +15,16 @@ export async function createSectionActions(
   const glyph = String(formData.get('glyph') ?? '');
   const description = String(formData.get('description') ?? '');
 
+  const name = slugify(sectionName);
+
   const errors: CreateSectionFormState['errors'] = {};
 
   if (!sectionName) {
     errors.sectionName = 'Введите название секции';
+  }
+
+  if (!name) {
+    errors.sectionName = 'Не удалось сгенерировать адрес секции — используйте буквы или цифры';
   }
 
   if (!description) {
@@ -31,7 +38,7 @@ export async function createSectionActions(
   const [existing] = await db
     .select({ id: sections.id })
     .from(sections)
-    .where(or(eq(sections.title, sectionName), eq(sections.name, sectionName.toLocaleLowerCase())));
+    .where(or(eq(sections.title, sectionName), eq(sections.name, name)));
 
   if (existing) {
     return { errors: { sectionName: 'Такая секция уже есть' } };
@@ -42,7 +49,7 @@ export async function createSectionActions(
     .from(sections);
 
   await db.insert(sections).values({
-    name: sectionName.toLocaleLowerCase(),
+    name,
     title: sectionName,
     glyph: glyph,
     description: description,
