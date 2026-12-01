@@ -56,7 +56,7 @@ const SECTION_STYLES: Record<string, SectionStyles> = {
     text: 'text-cyan-700 dark:text-cyan-300',
     title: 'text-cyan-700 dark:text-cyan-300',
   },
-  'сеть и api': {
+  'set-i-api': {
     glyph:
       'border-violet-600/25 bg-violet-500/10 text-violet-700 dark:border-violet-400/25 dark:bg-violet-400/10 dark:text-violet-300',
     border: 'hover:border-violet-600/40 dark:hover:border-violet-400/40',
