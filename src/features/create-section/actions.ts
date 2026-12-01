@@ -5,7 +5,6 @@ import { revalidatePath } from 'next/cache';
 import { db } from '@/db/client';
 import { requirePermission } from '@/features/permissions';
 import { sections } from '@/db/schema';
-import { slugify } from '@/lib/slugify';
 import type { CreateSectionFormState } from './types';
 
 export async function createSectionActions(
@@ -15,10 +14,9 @@ export async function createSectionActions(
   await requirePermission('docs:write');
 
   const sectionName = String(formData.get('sectionName') ?? '').trim();
+  const slug = String(formData.get('slug') ?? '');
   const glyph = String(formData.get('glyph') ?? '');
   const description = String(formData.get('description') ?? '');
-
-  const name = slugify(sectionName);
 
   const errors: CreateSectionFormState['errors'] = {};
 
@@ -26,8 +24,8 @@ export async function createSectionActions(
     errors.sectionName = 'Введите название секции';
   }
 
-  if (!name) {
-    errors.sectionName = 'Не удалось сгенерировать адрес секции — используйте буквы или цифры';
+  if (!slug) {
+    errors.slug = 'Введите slug секции';
   }
 
   if (!description) {
@@ -41,7 +39,7 @@ export async function createSectionActions(
   const [existing] = await db
     .select({ id: sections.id })
     .from(sections)
-    .where(or(eq(sections.title, sectionName), eq(sections.name, name)));
+    .where(or(eq(sections.title, sectionName), eq(sections.name, slug)));
 
   if (existing) {
     return { errors: { sectionName: 'Такая секция уже есть' } };
@@ -52,7 +50,7 @@ export async function createSectionActions(
     .from(sections);
 
   await db.insert(sections).values({
-    name,
+    name: slug,
     title: sectionName,
     glyph: glyph,
     description: description,

@@ -29,6 +29,12 @@ export function CreateSectionForm({ onCloseModal }: CreateSectionFormProps) {
         )}
       </Field>
 
+      <Field label="Slug" error={errors?.slug}>
+        {(control) => (
+          <Input {...control} type="text" name="slug" placeholder="Введите slug" className="font-mono" />
+        )}
+      </Field>
+
       <Field label="Глиф · необязательно">
         {(control) => (
           <Input {...control} type="text" name="glyph" placeholder="Введите глиф" className="font-mono" />

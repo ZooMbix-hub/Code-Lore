@@ -1,4 +1,4 @@
-type CreateSectionFieldName = 'sectionName' | 'description';
+type CreateSectionFieldName = 'sectionName' | 'slug' | 'description';
 
 export type CreateSectionFormState = {
   errors?: Partial<Record<CreateSectionFieldName, string>>;
