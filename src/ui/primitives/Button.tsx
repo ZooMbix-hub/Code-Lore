@@ -6,7 +6,7 @@ import { Button as BaseButton, type ButtonProps as BaseButtonProps } from '@base
 import { Loader } from './Loader';
 
 export interface ButtonProps extends BaseButtonProps {
-  variant?: 'primary' | 'outline';
+  variant?: 'primary' | 'outline' | 'danger';
   size?: 's' | 'm';
   loading?: boolean;
   startIcon?: ReactNode;
@@ -18,6 +18,7 @@ const variantClasses = {
     'bg-zinc-900 text-zinc-50 hover:bg-zinc-700 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-300',
   outline:
     'border border-zinc-300 bg-transparent text-zinc-600 hover:bg-zinc-100 hover:text-zinc-800 dark:border-zinc-700 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-200',
+  danger: 'bg-red-600 text-zinc-50 hover:bg-red-700 dark:bg-red-500 dark:hover:bg-red-600',
 } as const;
 
 const sizeClasses = {

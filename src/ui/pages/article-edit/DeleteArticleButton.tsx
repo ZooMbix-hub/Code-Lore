@@ -30,11 +30,7 @@ export const DeleteArticleButton = ({ articleId, articleName, sectionName }: Del
             <Button variant="outline" onClick={() => setOpen(false)}>
               Отмена
             </Button>
-            <Button
-              type="submit"
-              loading={isPending}
-              className="border-red-600 bg-red-600 text-zinc-50 hover:border-red-700 hover:bg-red-700 dark:border-red-500 dark:bg-red-500 dark:hover:border-red-600 dark:hover:bg-red-600"
-            >
+            <Button type="submit" variant="danger" loading={isPending}>
               Удалить
             </Button>
           </div>
