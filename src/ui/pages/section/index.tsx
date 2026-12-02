@@ -1,10 +1,16 @@
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Pencil } from 'lucide-react';
 import { getSectionStyles, type Doc } from '@/features/docs';
 import { ROUTES } from '@/config/routes';
 import { Breadcrumbs } from '@/ui/components/Breadcrumbs';
+import { IconButton } from '@/ui/primitives';
 
-export function SectionPage({ doc }: { doc: Doc }) {
+interface SectionPageProps {
+  doc: Doc;
+  canEdit?: boolean;
+}
+
+export function SectionPage({ doc, canEdit = false }: SectionPageProps) {
   const { name, title, description, categories } = doc;
   const styles = getSectionStyles(name);
 
@@ -57,6 +63,18 @@ export function SectionPage({ doc }: { doc: Doc }) {
           </div>
         </div>
       </main>
+
+      {canEdit && (
+        <IconButton
+          label="Редактировать секцию"
+          variant="primary"
+          size="l"
+          className="fixed right-6 bottom-6 z-40 rounded-full shadow-lg shadow-zinc-950/20 dark:shadow-black/50"
+          render={<Link href={ROUTES.sectionEdit(name)} />}
+        >
+          <Pencil aria-hidden className="size-5" />
+        </IconButton>
+      )}
     </div>
   );
 }

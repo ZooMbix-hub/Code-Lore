@@ -1,8 +1,11 @@
+import Link from 'next/link';
+import { Pencil } from 'lucide-react';
 import { ROUTES } from '@/config/routes';
 import type { ArticleView } from '@/features/docs';
 import { formatDate } from '@/lib/date';
 import type { RenderedMarkdown } from '@/lib/markdown';
 import { Breadcrumbs } from '@/ui/components/Breadcrumbs';
+import { IconButton } from '@/ui/primitives';
 import { ArticleNavButton } from './ArticleNavButton';
 import { ArticleSidebar } from './ArticleSidebar';
 import { ArticleToc } from './ArticleToc';
@@ -10,6 +13,7 @@ import { ArticleToc } from './ArticleToc';
 interface ArticlePageProps {
   view: ArticleView;
   content: RenderedMarkdown;
+  canEdit?: boolean;
 }
 
 const WORDS_PER_MINUTE = 180;
@@ -19,7 +23,7 @@ function getReadingTime(markdown: string): number {
   return Math.max(1, Math.round(words / WORDS_PER_MINUTE));
 }
 
-export function ArticlePage({ view, content }: ArticlePageProps) {
+export function ArticlePage({ view, content, canEdit = false }: ArticlePageProps) {
   const { doc, article, next, prev } = view;
   const { html, headings } = content;
 
@@ -89,6 +93,18 @@ export function ArticlePage({ view, content }: ArticlePageProps) {
       </main>
 
       <ArticleToc headings={headings} />
+
+      {canEdit && (
+        <IconButton
+          label="Редактировать статью"
+          variant="primary"
+          size="l"
+          className="fixed right-6 bottom-6 z-40 rounded-full shadow-lg shadow-zinc-950/20 dark:shadow-black/50"
+          render={<Link href={ROUTES.articleEdit(doc.name, article.slug)} />}
+        >
+          <Pencil aria-hidden className="size-5" />
+        </IconButton>
+      )}
     </div>
   );
 }

@@ -21,8 +21,6 @@ export async function Header() {
               Документации
             </Link>
           </li>
-          <li>Статьи</li>
-          <li>Практика</li>
           <li>
             {session ? (
               <UserMenu userName={session.name} userRole={session.role} />

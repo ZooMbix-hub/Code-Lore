@@ -3,6 +3,7 @@
 import type { ReactNode } from 'react';
 import { Dialog as BaseDialog, type DialogRootProps } from '@base-ui/react/dialog';
 import { X } from 'lucide-react';
+import { IconButton } from './IconButton';
 
 export interface DialogProps {
   triggerNode?: ReactNode;
@@ -27,11 +28,12 @@ export function Dialog({ triggerNode, title, children, open, onOpenChange }: Dia
                 </BaseDialog.Title>
               )}
               <BaseDialog.Close
-                className="flex size-7 cursor-pointer items-center justify-center rounded-md text-zinc-400 transition-colors hover:bg-zinc-100 hover:text-zinc-600 dark:hover:bg-zinc-800 dark:hover:text-zinc-300"
-                aria-label="Закрыть"
-              >
-                <X aria-hidden className="size-4" />
-              </BaseDialog.Close>
+                render={
+                  <IconButton label="Закрыть" size="s">
+                    <X aria-hidden className="size-4" />
+                  </IconButton>
+                }
+              />
             </div>
             {children}
           </BaseDialog.Popup>
