@@ -15,9 +15,6 @@ export function FormWindow({ children, title }: FormWindowProps) {
           <span className="size-2.5 rounded-full bg-emerald-400/80" />
         </div>
         <span className="truncate font-mono text-xs text-zinc-600 dark:text-zinc-400">{title}</span>
-        <span className="ml-auto shrink-0 font-mono text-[11px] text-zinc-400 dark:text-zinc-600">
-          черновик
-        </span>
       </div>
       {children}
     </div>
