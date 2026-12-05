@@ -16,13 +16,15 @@ export function SectionPage({ doc, canEdit = false }: SectionPageProps) {
 
   return (
     <div className="flex">
-      <main className="mx-auto w-full max-w-5xl flex-1 p-8">
+      <main className="mx-auto w-full max-w-5xl flex-1 p-4 sm:p-8">
         <div className="flex min-w-0 flex-col gap-8">
           <Breadcrumbs items={[{ label: '~/docs', href: ROUTES.docs }, { label: name }]} />
 
           <div className="flex flex-col gap-5">
             <div className="flex items-center gap-4">
-              <h1 className={`text-5xl font-bold tracking-tight text-balance sm:text-6xl ${styles.title}`}>
+              <h1
+                className={`text-4xl font-bold tracking-tight text-balance sm:text-5xl lg:text-6xl ${styles.title}`}
+              >
                 {title}
               </h1>
             </div>

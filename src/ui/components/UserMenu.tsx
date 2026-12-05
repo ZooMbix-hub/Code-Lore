@@ -24,8 +24,8 @@ export function UserMenu({ userName, userRole }: UserMenuProps) {
         <span className="flex size-7 items-center justify-center rounded-full bg-zinc-900 font-mono text-xs text-zinc-50 dark:bg-zinc-100 dark:text-zinc-900">
           {userName.at(0)?.toUpperCase()}
         </span>
-        <span className="text-sm text-zinc-600 dark:text-zinc-400">{userName}</span>
-        <ChevronDown className="size-4 text-zinc-400 transition-transform duration-200 group-data-popup-open:rotate-180" />
+        <span className="hidden text-sm text-zinc-600 sm:inline dark:text-zinc-400">{userName}</span>
+        <ChevronDown className="hidden size-4 text-zinc-400 transition-transform duration-200 group-data-popup-open:rotate-180 sm:block" />
       </Menu.Trigger>
       <Menu.Portal>
         <Menu.Positioner align="end" sideOffset={17} className="z-50">

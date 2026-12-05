@@ -13,7 +13,7 @@ interface SectionEditPageProps {
 export function SectionEditPage({ section, glyph, title, docId, description }: SectionEditPageProps) {
   return (
     <div className="flex">
-      <main className="mx-auto w-full max-w-5xl flex-1 p-8">
+      <main className="mx-auto w-full max-w-5xl flex-1 p-4 sm:p-8">
         <div className="flex min-w-0 flex-col gap-8">
           <Breadcrumbs
             items={[

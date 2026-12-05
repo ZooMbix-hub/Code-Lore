@@ -10,12 +10,15 @@ export async function Header() {
 
   return (
     <header className="bg-background/80 sticky top-0 z-10 border-b border-zinc-200/60 backdrop-blur-sm dark:border-zinc-800/60">
-      <nav className="mx-auto flex max-w-5xl items-center justify-between px-8 py-4">
-        <Link href={ROUTES.main} className="flex items-center gap-2.5 font-semibold tracking-tight">
+      <nav className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4 sm:px-8">
+        <Link
+          href={ROUTES.main}
+          className="flex items-center gap-2.5 font-semibold tracking-tight whitespace-nowrap"
+        >
           <Logo size={22} />
           Code Lore
         </Link>
-        <ul className="flex items-center gap-6 text-sm text-zinc-600 dark:text-zinc-400">
+        <ul className="flex items-center gap-4 text-sm text-zinc-600 sm:gap-6 dark:text-zinc-400">
           <li>
             <Link href={ROUTES.docs} className="hover:text-foreground transition-colors">
               Документации
