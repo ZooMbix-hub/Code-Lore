@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, Pencil } from 'lucide-react';
+import { ArrowRight, Pencil, Plus } from 'lucide-react';
 import { getSectionStyles, type Doc } from '@/features/docs';
 import { ROUTES } from '@/config/routes';
 import { Breadcrumbs } from '@/ui/components/Breadcrumbs';
@@ -67,15 +67,26 @@ export function SectionPage({ doc, canEdit = false }: SectionPageProps) {
       </main>
 
       {canEdit && (
-        <IconButton
-          label="Редактировать секцию"
-          variant="primary"
-          size="l"
-          className="fixed right-6 bottom-6 z-40 rounded-full shadow-lg shadow-zinc-950/20 dark:shadow-black/50"
-          render={<Link href={ROUTES.sectionEdit(name)} />}
-        >
-          <Pencil aria-hidden className="size-5" />
-        </IconButton>
+        <div className="fixed right-6 bottom-6 z-40 flex flex-col gap-2.5">
+          <IconButton
+            label="Добавить новую статью"
+            variant="primary"
+            size="l"
+            className="rounded-full shadow-lg shadow-zinc-950/20 dark:shadow-black/50"
+            render={<Link href={ROUTES.newDocIn(name)} />}
+          >
+            <Plus aria-hidden className="size-5" />
+          </IconButton>
+          <IconButton
+            label="Редактировать секцию"
+            variant="primary"
+            size="l"
+            className="rounded-full shadow-lg shadow-zinc-950/20 dark:shadow-black/50"
+            render={<Link href={ROUTES.sectionEdit(name)} />}
+          >
+            <Pencil aria-hidden className="size-5" />
+          </IconButton>
+        </div>
       )}
     </div>
   );

@@ -2,6 +2,8 @@
 
 import { useActionState, useState } from 'react';
 import dynamic from 'next/dynamic';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { ROUTES } from '@/config/routes';
 import { createArticleAction, type CreateArticleSectionOption } from '@/features/create-article';
 import { slugify } from '@/lib/slugify';
 import { FormWindow } from '@/ui/components/FormWindow';
@@ -22,7 +24,13 @@ export function CreateDocForm({ sections }: { sections: CreateArticleSectionOpti
     errors: {},
   });
 
-  const [sectionName, setSectionName] = useState(sections[0]?.name ?? '');
+  const router = useRouter();
+  const searchParams = useSearchParams();
+
+  const sectionParam = searchParams.get('section');
+  const initialSection = sections.find(({ name }) => name === sectionParam)?.name ?? sections[0]?.name ?? '';
+
+  const [sectionName, setSectionName] = useState(initialSection);
   const [categoryId, setCategoryId] = useState('');
   const [title, setTitle] = useState('');
   const [slug, setSlug] = useState('');
@@ -69,6 +77,15 @@ export function CreateDocForm({ sections }: { sections: CreateArticleSectionOpti
   const summary = [currentSection?.title, currentCategory?.title, title, slug].filter(Boolean).join(' / ');
   const hasMetaErrors = Boolean(errors.section || errors.categoryId || errors.title || errors.slug);
 
+  const syncUrl = (section: string) => {
+    const params = new URLSearchParams();
+
+    if (section) params.set('section', section);
+
+    const query = params.toString();
+    router.replace(query ? `${ROUTES.newDoc}?${query}` : ROUTES.newDoc, { scroll: false });
+  };
+
   return (
     <FormWindow title={fileName}>
       <Dialog
@@ -102,6 +119,7 @@ export function CreateDocForm({ sections }: { sections: CreateArticleSectionOpti
                   } else {
                     setSectionName(next);
                     setCategoryId('');
+                    syncUrl(next);
                   }
                 }}
                 options={sectionsOptions}
