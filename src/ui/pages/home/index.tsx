@@ -16,7 +16,7 @@ export function HomePage({ docs }: { docs: Doc[] }) {
 
       <main className="relative mx-auto flex w-full max-w-5xl flex-1 flex-col items-center gap-12 px-4 py-12 sm:gap-20 sm:px-8 sm:py-20">
         <section className="flex flex-col items-center gap-6 text-center">
-          <h1 className="max-w-2xl text-4xl font-bold tracking-tight text-balance sm:text-5xl lg:text-6xl">
+          <h1 className="max-w-2xl text-4xl font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">
             Документация по вебу в личной редакции
           </h1>
           <p className="max-w-2xl text-lg text-zinc-600 dark:text-zinc-400">
@@ -36,7 +36,7 @@ export function HomePage({ docs }: { docs: Doc[] }) {
         </section>
         <section className="flex w-full flex-col gap-6">
           <div className="flex items-end justify-between">
-            <h2 className="text-2xl font-semibold tracking-tight">Документации</h2>
+            <h2 className="text-2xl font-medium tracking-tight">Документации</h2>
             <span className="font-mono text-xs text-zinc-500 dark:text-zinc-500">
               {docs.length} / {pluralize(docs.length, { one: 'раздел', few: 'раздела', many: 'разделов' })}
             </span>
