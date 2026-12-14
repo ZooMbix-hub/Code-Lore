@@ -1,7 +1,8 @@
 'use client';
 
 import { Menu } from '@base-ui/react/menu';
-import { ChevronDown, LogOut, Settings } from 'lucide-react';
+import { ChevronDown, LogOut } from 'lucide-react';
+import { logoutAction } from '@/features/auth/actions';
 
 interface UserMenuProps {
   userName: string;
@@ -35,12 +36,12 @@ export function UserMenu({ userName, userRole }: UserMenuProps) {
               <p className="font-mono text-[11px] text-zinc-500 uppercase">{userRole}</p>
             </div>
             <Menu.Separator className="my-1 border-t border-zinc-200 dark:border-zinc-800" />
-            <Menu.Item className="flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-sm hover:bg-zinc-100 dark:hover:bg-zinc-800">
+            {/* <Menu.Item className="flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-sm hover:bg-zinc-100 dark:hover:bg-zinc-800">
               <Settings className="size-4 text-zinc-400" />
               Настройки
-            </Menu.Item>
+            </Menu.Item> */}
             <Menu.Item
-              onClick={() => null}
+              onClick={logoutAction}
               className="flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-sm text-red-600 hover:bg-zinc-100 dark:text-red-400 dark:hover:bg-zinc-800"
             >
               <LogOut className="size-4" />

@@ -5,7 +5,7 @@ import { verify } from '@node-rs/argon2';
 import { and, eq, isNull } from 'drizzle-orm';
 import { db } from '@/db/client';
 import { users } from '@/db/schema';
-import { createSession } from '../session/session';
+import { createSession, destroySession } from '../session/session';
 import type { LoginFormState } from './types';
 
 export async function loginAction(_prev: LoginFormState, formData: FormData): Promise<LoginFormState> {
@@ -30,4 +30,8 @@ export async function loginAction(_prev: LoginFormState, formData: FormData): Pr
   await createSession(user.id);
 
   redirect('/docs');
+}
+
+export async function logoutAction() {
+  await destroySession();
 }
