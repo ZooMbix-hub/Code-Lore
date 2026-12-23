@@ -10,7 +10,8 @@
 
 ```bash
 pnpm install
-pnpm db:up       # поднять PostgreSQL в Docker
+cp .env.example .env.local
+pnpm db:up       # поднять PostgreSQL и Redis в Docker
 pnpm db:migrate  # применить миграции
 pnpm db:seed     # наполнить каталог стартовыми данными
 pnpm dev
@@ -32,7 +33,9 @@ PostgreSQL 18 крутится локально в Docker, ORM — Drizzle, ми
 
 Структура: `src/db/schema.ts` — таблицы, `src/db/client.ts` — клиент (ленивое подключение), `src/features/docs/queries.ts` — запросы, `drizzle/` — файлы миграций (коммитятся).
 
-Подключение задаётся `DATABASE_URL` в `.env.local` (шаблон — `.env.example`). Сборка (`pnpm build`) требует запущенную БД: `generateStaticParams` страниц секций ходит в Postgres.
+Подключение задаётся через `DATABASE_URL` в `.env.local`. Страницы каталога читают данные
+из PostgreSQL при обработке запросов. Локальные сессии по умолчанию хранятся в Redis
+(`REDIS_URL`), в продакшене — в PostgreSQL. Хранилище можно выбрать через `SESSION_STORAGE`.
 
 ### Продакшен (Vercel)
 
